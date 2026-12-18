@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Payment Machine | Hyunjun Lim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="inner">
+      <a class="logo" href="index.html">← Hyunjun Lim</a>
+      <nav>
+        <a href="#motivation">Motivation</a>
+        <a href="#methods">Methods</a>
+        <a href="#results">Results</a>
+        <a href="#discussion">Discussion</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. Title & Authors -->
+    <section class="hero">
+      <h1>Parking Payment Machine</h1>
+      <div class="muted">Observation and Representation of Naju BEAT 904 iPARKING</div>
+      <p class="authors"><a href="index.html"><b>Hyunjun Lim</b></a> (20250714)</p>
+      <div class="small">EF1003 Data Literacy Foundation · Term Project 1 · KENTECH · Oct. 2026</div>
+      <div class="buttons">
+        <a class="btn" href="files/parking.py" download>Code</a>
+        <a class="btn" href="https://github.com/SEAFOOD456" target="_blank">GitHub</a>
+      </div>
+    </section>
+
+    <!-- 2. Motivation -->
+    <section id="motivation">
+      <h2>Motivation &amp; Problem Definition</h2>
+      <p>
+        A parking machine looks simple, but it follows many hidden rules.
+        <b>Can I find the rules just by observing, and rebuild the system in Python?</b>
+      </p>
+      <p><b>Problem:</b> Rebuild the 4 parts of the real system — entry, discount, payment, and exit — as one Python program.</p>
+      <div class="grid">
+        <figure class="photo">
+          <img src="images/observation/01.jpg" alt="entry gate">
+          <figcaption>Entry gate</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/observation/02.jpg" alt="fee sign">
+          <figcaption>Fee sign</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/observation/04.jpg" alt="discount kiosk guide">
+          <figcaption>Discount kiosk</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/observation/03.jpg" alt="pay station">
+          <figcaption>Pay station</figcaption>
+        </figure>
+      </div>
+      <p class="small">Photos taken by me, Oct. 22, 2026</p>
+    </section>
+
+    <!-- 3. Methods -->
+    <section id="methods">
+      <h2>Dataset &amp; Methods</h2>
+      <p><b>Dataset:</b> 12 photos I took of the real machines (fee sign, kiosk screens) + 5 sample parked cars for testing.</p>
+
+      <h3>Fee rules (from the sign)</h3>
+      <div class="rules">
+        <div class="rule"><b>60 min</b><span>Free</span></div>
+        <div class="rule"><b>1,000 ₩</b><span>First 30 min</span></div>
+        <div class="rule"><b>500 ₩</b><span>Per extra 10 min</span></div>
+        <div class="rule"><b>20,000 ₩</b><span>Daily max</span></div>
+      </div>
+      <p class="small">+ One discount = 3 hours free</p>
+
+      <h3>Discount kiosk (search with last 4 digits)</h3>
+      <div class="grid-3">
+        <figure class="photo">
+          <img src="images/observation/10.jpg" alt="ask discount">
+          <figcaption>Apply discount?</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/observation/11.jpg" alt="discount applied">
+          <figcaption>Applied</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/observation/12.jpg" alt="applied state">
+          <figcaption>Count +1</figcaption>
+        </figure>
+      </div>
+
+      <h3>Program</h3>
+      <div class="flow">
+        <span class="step">1. Entry</span><span class="arrow">→</span>
+        <span class="step">2. Discount</span><span class="arrow">→</span>
+        <span class="step">3. Pay &amp; Exit</span><span class="arrow">→</span>
+        <span class="step">4. History</span>
+      </div>
+      <p>Parked cars are saved in a <b>dictionary</b> (<code>records</code>),
+        and paid cars move to a <b>list</b> (<code>history</code>).</p>
+    </section>
+
+    <!-- 4. Results -->
+    <section id="results">
+      <h2>Experiments &amp; Results</h2>
+      <p>13 tests (normal, invalid input, boundary, state change) — <b>all passed</b> in the final version.</p>
+
+      <table>
+        <tr><th>Test</th><th>Input</th><th>Result</th></tr>
+        <tr><td>Normal</td><td>9:10 → 11:10 (120 min)</td><td class="pass">5,500 KRW ✓</td></tr>
+        <tr><td>Discount</td><td>13:25 → 17:00, 1 discount</td><td class="pass">0 KRW ✓</td></tr>
+        <tr><td>Boundary</td><td>60 min / 61 min</td><td class="pass">0 / 3,000 KRW ✓</td></tr>
+        <tr><td>Daily max</td><td>10:00 → 23:59, 2 discounts</td><td class="pass">20,000 KRW ✓</td></tr>
+        <tr><td>Invalid</td><td>Time 25:00, search "45a2"</td><td class="pass">Rejected ✓</td></tr>
+      </table>
+
+      <div class="grid-2" style="margin-top:16px">
+        <figure>
+          <img src="images/tests/Normal_1.png" alt="Normal test">
+          <figcaption>120 min → 5,500 KRW</figcaption>
+        </figure>
+        <figure>
+          <img src="images/tests/Boundary_3.png" alt="Daily max test">
+          <figcaption>Daily max 20,000 KRW</figcaption>
+        </figure>
+      </div>
+
+      <h3>Try it</h3>
+      <div class="calc">
+        <label>Entry <input id="entry" value="09:10"></label>
+        <label>Exit <input id="exit" value="11:10"></label>
+        <label>Discounts <input id="disc" type="number" min="0" value="0" style="width:60px"></label>
+        <button onclick="calc()">Calculate</button>
+        <div id="result"></div>
+      </div>
+    </section>
+
+    <!-- 5. Discussion -->
+    <section id="discussion">
+      <h2>Discussion &amp; Applications</h2>
+      <p><b>Fix:</b> In v1.0, a plate like "ABC" could be registered but never searched.
+        In v1.1, it is rejected.</p>
+      <div class="grid-2">
+        <figure>
+          <img src="images/tests/Fix_Before.png" alt="before fix">
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure>
+          <img src="images/tests/Fix_After.png" alt="after fix">
+          <figcaption>After</figcaption>
+        </figure>
+      </div>
+
+      <h3>What I learned</h3>
+      <ul>
+        <li>Careful observation is the first step of programming.</li>
+        <li>Boundary tests (60 vs 61 min) find mistakes that normal tests miss.</li>
+      </ul>
+
+      <h3>Applications</h3>
+      <ul>
+        <li>The same structure (search → discount → pay → history) works for other kiosks, like cafés or EV chargers.</li>
+      </ul>
+
+      <h3>Limitations → Next</h3>
+      <ul>
+        <li>No parking over midnight → use full date &amp; time</li>
+        <li>Data disappears when closed → save to a file</li>
+        <li>No camera → add plate recognition with <b>computer vision</b></li>
+      </ul>
+    </section>
+
+    <!-- 6. References -->
+    <section id="references">
+      <h2>References &amp; Acknowledgement</h2>
+      <ul class="small">
+        <li>Naju BEAT 904 iPARKING (observed on Oct. 22, 2026)</li>
+        <li>EF1003 Data Literacy Foundation, KENTECH</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer><a href="index.html">← Back to Hyunjun Lim</a> · © 2026</footer>
+
+  <script>
+    // Same rules as parking.py
+    function toMinutes(t) {
+      const p = t.trim().split(":");
+      if (p.length !== 2 || !/^\d+$/.test(p[0]) || !/^\d{2}$/.test(p[1])) return null;
+      const h = Number(p[0]), m = Number(p[1]);
+      if (h > 23 || m > 59) return null;
+      return h * 60 + m;
+    }
+
+    function fee(minutes) {
+      if (minutes <= 60) return 0;
+      const units = Math.ceil((minutes - 30) / 10);
+      return Math.min(1000 + units * 500, 20000);
+    }
+
+    function calc() {
+      const out = document.getElementById("result");
+      const a = toMinutes(document.getElementById("entry").value);
+      const b = toMinutes(document.getElementById("exit").value);
+      const d = Number(document.getElementById("disc").value) || 0;
+
+      if (a === null || b === null) { out.textContent = "Invalid time."; return; }
+      if (b < a) { out.textContent = "Exit time is earlier than entry time."; return; }
+
+      const charged = Math.max((b - a) - 180 * d, 0);
+      out.textContent = `Parked ${b - a} min → Fee ${fee(charged).toLocaleString()} KRW`;
+    }
+
+    calc();
+  </script>
+
+</body>
+</html>

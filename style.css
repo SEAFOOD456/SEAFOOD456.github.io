@@ -1,0 +1,239 @@
+/* ---------- Basic ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+  color: #222;
+  background: #fafafa;
+  line-height: 1.6;
+}
+
+a { color: #c8102e; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar .inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.topbar .logo { font-weight: 700; color: #222; }
+.topbar nav a { margin-left: 16px; font-size: 14px; color: #555; }
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  scroll-margin-top: 70px;   /* so the sticky top bar does not cover the heading */
+}
+
+h1 { margin: 0 0 6px; font-size: 30px; }
+h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  padding-left: 10px;
+  border-left: 4px solid #c8102e;
+}
+h3 { margin: 18px 0 8px; font-size: 17px; }
+
+.muted { color: #777; font-size: 14px; }
+.small { font-size: 13px; color: #888; }
+
+/* ---------- Personal page header ---------- */
+.profile {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.profile .avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #eee;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.links a {
+  display: inline-block;
+  margin: 8px 10px 0 0;
+  font-size: 14px;
+}
+
+/* ---------- Project card (personal page) ---------- */
+.project-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.project-card img {
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ---------- Project page header ---------- */
+.hero { text-align: center; }
+.hero .authors { margin: 6px 0; }
+.buttons { margin-top: 14px; }
+.btn {
+  display: inline-block;
+  padding: 7px 16px;
+  margin: 4px;
+  border-radius: 20px;
+  background: #222;
+  color: #fff;
+  font-size: 14px;
+}
+.btn:hover { background: #c8102e; text-decoration: none; }
+
+/* ---------- Images ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+figure { margin: 0; }
+figure img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  display: block;
+}
+.photo img { height: 240px; object-fit: cover; }
+figcaption {
+  font-size: 13px;
+  color: #555;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* ---------- Fee rule boxes ---------- */
+.rules {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+.rule {
+  background: #fdf2f3;
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+}
+.rule b { display: block; font-size: 19px; color: #c8102e; }
+.rule span { font-size: 13px; color: #555; }
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th, td {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 7px 8px;
+  text-align: left;
+}
+th { background: #f3f3f3; }
+.pass { color: #1a7f37; font-weight: 700; }
+.fail { color: #c8102e; font-weight: 700; }
+
+/* ---------- Code ---------- */
+pre {
+  background: #1e1e1e;
+  color: #ddd;
+  padding: 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+code { font-family: Consolas, monospace; }
+
+/* ---------- Flow ---------- */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.flow .step {
+  background: #f3f3f3;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.flow .arrow { color: #999; }
+
+/* ---------- Fee calculator demo ---------- */
+.calc {
+  background: #f7f7f7;
+  border-radius: 6px;
+  padding: 16px;
+}
+.calc label { margin-right: 14px; font-size: 14px; }
+.calc input {
+  padding: 5px 8px;
+  margin-left: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 90px;
+}
+.calc button {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #c8102e;
+  color: #fff;
+  cursor: pointer;
+}
+#result { margin-top: 12px; font-weight: 700; }
+
+/* ---------- Placeholder (fill in later) ---------- */
+.todo { background: #fff3b0; padding: 0 4px; }
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+  padding: 20px 0 40px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .profile, .project-card { flex-direction: column; text-align: center; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .rules { grid-template-columns: 1fr 1fr; }
+  .topbar nav { display: none; }
+}
